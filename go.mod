@@ -1,3 +1,3 @@
-module book.go
+module runa
 
 go 1.26.3
