@@ -36,7 +36,7 @@ func (library Library) GetBook(ID string) (Book, bool) {
 	return book, ok
 }
 
-func ShowLIbrary() Library {
+func ShowLibrary() Library {
 	return Library{
 		"1": {
 			Title:  "The Eye of the World",
