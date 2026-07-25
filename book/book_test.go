@@ -96,6 +96,29 @@ func TestSetCopies_ReturnsErrorIfCopiesNegative(t *testing.T) {
 	}
 }
 
+func TestOpenLibrary_LoadsLibraryDataFromFile(t *testing.T) {
+	t.Parallel()
+	library, err := book.OpenLibrary("testdata/library")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []book.Book{
+		{
+			Title:  "The Eye of the World",
+			Author: "Jordan, Robert",
+			Copies: 2,
+			ID:     "1",
+		},
+	}
+	got := library.GetAllBooks()
+	slices.SortFunc(got, func(a, b book.Book) int {
+		return cmp.Compare(a.Author, b.Author)
+	})
+	if !slices.Equal(want, got) {
+		t.Fatalf("want %#v, got %#v", want, got)
+	}
+}
+
 func getTestLibrary() book.Library {
 	return book.Library{
 		"1": {

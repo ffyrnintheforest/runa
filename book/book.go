@@ -3,6 +3,7 @@ package book
 import (
 	"fmt"
 	"maps"
+	"runa/book"
 	"slices"
 )
 
@@ -34,6 +35,14 @@ func (library Library) AddBook(book Book) {
 func (library Library) GetBook(ID string) (Book, bool) {
 	book, ok := library[ID]
 	return book, ok
+}
+
+func OpenLibrary() {
+	library, err := book.OpenLibrary("library")
+	if err != nil {
+		fmt.Printf("opening library: %v\n", err)
+		return
+	}
 }
 
 func ShowLibrary() Library {
