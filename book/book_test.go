@@ -98,7 +98,7 @@ func TestSetCopies_ReturnsErrorIfCopiesNegative(t *testing.T) {
 
 func TestOpenLibrary_LoadsLibraryDataFromFile(t *testing.T) {
 	t.Parallel()
-	library, err := book.OpenLibrary("testdata/library")
+	library, err := book.OpenLibrary("book/testdata/library")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,9 +1,10 @@
 package book
 
 import (
+	"encoding/json"
 	"fmt"
 	"maps"
-	"runa/book"
+	"os"
 	"slices"
 )
 
@@ -37,23 +38,18 @@ func (library Library) GetBook(ID string) (Book, bool) {
 	return book, ok
 }
 
-func OpenLibrary() {
-	library, err := book.OpenLibrary("library")
+func OpenLibrary(path string) (Library, error) {
+	file, err := os.Open(path) // open the file you're interested in
+	if err != nil {            // check if the file exists and return err if no file
+		return nil, err
+	}
+	defer file.Close() // defer says run file.Close() whenever and wherever it may be needed
+	library := Library{}
+	err = json.NewDecoder(file).Decode(&library)
 	if err != nil {
-		fmt.Printf("opening library: %v\n", err)
-		return
+		return nil, err
 	}
-}
-
-func ShowLibrary() Library {
-	return Library{
-		"1": {
-			Title:  "The Eye of the World",
-			Author: "Jordan, Robert",
-			Copies: 2,
-			ID:     "1",
-		},
-	}
+	return library, nil
 }
 
 func (book *Book) SetCopies(copies int) error { // sets Book as a pointer for book, that way values will be updated and not just copied

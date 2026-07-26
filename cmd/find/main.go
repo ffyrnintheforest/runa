@@ -11,7 +11,11 @@ func main() {
 		fmt.Println("Usage: find <BOOK ID>")
 		return
 	}
-	library := book.ShowLIbrary()
+	library, err := book.OpenLibrary("book/testdata/library")
+	if err != nil {
+		fmt.Printf("opening library: %v\n", err)
+		return
+	}
 	ID := os.Args[1]
 	book, ok := library.GetBook(ID)
 	if !ok {
